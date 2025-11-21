@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>🌸 CropSense — Kawaii Crop Advisor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="page">
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-circle">🌱</div>
+      <div>
+        <h1>CropSense</h1>
+        <p class="subtitle">Your kawaii smart crop companion</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card glass">
+      <div class="card-left">
+        <h2>Tell me about your field ✨</h2>
+        <p class="text-muted">Fill in the soil & weather details and I’ll suggest the best crop for you.</p>
+
+        <form method="post" class="form-grid">
+          {% for f in features %}
+          <div class="form-group">
+            <label for="{{ f }}">{{ f }}</label>
+            <input
+              id="{{ f }}"
+              name="{{ f }}"
+              type="number"
+              step="any"
+              required
+              placeholder="Enter {{ f }} value">
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn-primary">✨ Recommend Crop ✨</button>
+        </form>
+      </div>
+
+      <div class="card-right">
+        <div class="mascot">
+          <!-- you can replace this with an <img> if you add an anime image -->
+          <div class="mascot-circle">(*^▽^*)</div>
+          <p class="mascot-text">
+            Hi! I’m Aki, your crop spirit. I’ll analyze your numbers
+            and find the best crop for your land.
+          </p>
+        </div>
+
+        <div class="result-panel">
+          {% if prediction %}
+          <h3>Recommended crop 🌾</h3>
+          <p class="result-crop">{{ prediction }}</p>
+          {% elif error %}
+          <h3>Oops! 😿</h3>
+          <p class="error-text">{{ error }}</p>
+          {% else %}
+          <h3>No prediction yet</h3>
+          <p class="text-muted">Enter values and click the button to see the magic.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Made with 💚 using Flask & Machine Learning</span>
+  </footer>
+</div>
+</body>
+</html>
